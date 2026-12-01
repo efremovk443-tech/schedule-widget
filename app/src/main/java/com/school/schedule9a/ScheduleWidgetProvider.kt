@@ -33,23 +33,28 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
         super.onReceive(context, intent)
         val mgr = AppWidgetManager.getInstance(context)
         val ids = mgr.getAppWidgetIds(ComponentName(context, ScheduleWidgetProvider::class.java))
-        onUpdate(context, mgr, ids)
+        if (ids.isNotEmpty()) {
+            onUpdate(context, mgr, ids)
+        }
     }
 
     private fun scheduleNextTick(context: Context) {
-        val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val intent = Intent(context, ScheduleWidgetProvider::class.java).apply {
-            action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+        try {
+            val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val intent = Intent(context, ScheduleWidgetProvider::class.java).apply {
+                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+            }
+            val pi = PendingIntent.getBroadcast(
+                context, 0, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            alarm.set(
+                AlarmManager.RTC,
+                System.currentTimeMillis() + 60_000L,
+                pi
+            )
+        } catch (_: Exception) {
         }
-        val pi = PendingIntent.getBroadcast(
-            context, 0, intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        alarm.setExactAndAllowWhileIdle(
-            AlarmManager.RTC,
-            System.currentTimeMillis() + 60_000L,
-            pi
-        )
     }
 
     private fun getDaySchedule(dayOfWeek: Int): List<Lesson> {
