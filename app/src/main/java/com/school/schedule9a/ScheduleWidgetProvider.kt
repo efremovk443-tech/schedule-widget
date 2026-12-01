@@ -54,14 +54,14 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
     private fun getDaySchedule(dayOfWeek: Int): List<Lesson> {
         val times = listOf(
-            Triple(510, 550, "8:30 – 9:10"),
-            Triple(560, 600, "9:20 – 10:00"),
-            Triple(620, 660, "10:20 – 11:00"),
-            Triple(680, 720, "11:20 – 12:00"),
-            Triple(730, 770, "12:10 – 12:50"),
-            Triple(785, 825, "13:05 – 13:45"),
-            Triple(840, 880, "14:00 – 14:40"),
-            Triple(890, 930, "14:50 – 15:30")
+            Triple(480, 520, "8:00 – 8:40"),
+            Triple(525, 565, "8:45 – 9:25"),
+            Triple(585, 625, "9:45 – 10:25"),
+            Triple(640, 680, "10:40 – 11:20"),
+            Triple(690, 730, "11:30 – 12:10"),
+            Triple(740, 780, "12:20 – 13:00"),
+            Triple(790, 830, "13:10 – 13:50"),
+            Triple(840, 880, "14:00 – 14:40")
         )
 
         val raw: List<Triple<String, String, String>> = when (dayOfWeek) {
